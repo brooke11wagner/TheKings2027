@@ -435,7 +435,22 @@
     const q = norm($("#find-name").value), msg = $("#find-msg");
     msg.hidden = true;
     if (q.split(" ").length < 2) { msg.textContent = "Enter your first and last name, as it appears on your invitation."; msg.hidden = false; return; }
-    if (window.RSVP_LIST) {
+    // 1) ask the guest sheet itself, so new guests and changes show up right away
+    let live;
+    if (S.rsvpEndpoint) {
+      const fb = $("#find-form button[type=submit]"), label = fb.textContent;
+      fb.disabled = true; fb.textContent = "Looking…";
+      try {
+        const r = await fetch(S.rsvpEndpoint + "?name=" + encodeURIComponent(q), { cache: "no-store" });
+        live = await r.json();
+      } catch (err) { live = undefined; }          // sheet unreachable: use the saved list below
+      fb.disabled = false; fb.textContent = label;
+    }
+    if (live && typeof live.found === "boolean") {
+      if (!live.found) { msg.textContent = "We couldn't find that name. Try the spelling on your invitation, or reach out to Joseph & Savannah."; msg.hidden = false; return; }
+      party = { party: live.party, names: live.names, plus: live.plus || 0 };
+    } else if (window.RSVP_LIST) {
+      // 2) backup: the saved list in js/rsvp-list.js
       try { party = await unlock(q); } catch (err) { party = null; }
       if (!party) { msg.textContent = "We couldn't find that name. Try the spelling on your invitation, or reach out to Joseph & Savannah."; msg.hidden = false; return; }
     } else if (!S.guests.length) {
