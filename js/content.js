@@ -375,7 +375,7 @@ const SITE = {
   rsvpBy: "May 11, 2027",
   meals: [],   // buffet dinner, so no meal choice on the RSVP   // [] hides the meal question
   // Paste your Google Apps Script web-app URL here (see README). Leave "" to run in preview mode.
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwK9HSCu2E_jWOuFTaMwqf58SaktvMCW0blsG_9Qk5Keo0zn80bH-hMAxLjO-ueoPpC/exec",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbx0UzJmy1hO2HZHLKuoLwL2pvOsI9YFPtYfyQbJi5GeDqYLkMyjHOG5FLrXZwJqHZCd/exec",
   // Each party is one invitation. Guests type any one name to pull up the whole party.
   // Leave empty ([]) to let anyone RSVP by typing their own name.
   // The real guest list lives in js/rsvp-list.js (built from the Wedding Guests sheet, each invitation locked with the
