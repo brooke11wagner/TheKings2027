@@ -1072,3 +1072,7 @@ main.page.photos-main{padding-top:clamp(28px,4vw,56px)}
 .block-row .block-by strong{color:var(--sage-deep)}
 /* placeholders only show their dotted underline while draft mode is on */
 body:not(.is-draft) .tbd{border-bottom:0; opacity:1}
+
+/* no pinch or double-tap zoom (scrolling still works) */
+html,body{touch-action:pan-x pan-y}
+*{touch-action:pan-x pan-y}
