@@ -64,6 +64,8 @@
     H = Math.max(H, Math.ceil(roof + (FOCUS.waist - FOCUS.headTop) * ih * s));
     // phones: crop at the same point as the desktop view (just below his hand), not the whole photo
     if (W < 760) H = Math.ceil(roof + (FOCUS.bottom - FOCUS.headTop) * ih * s);
+    // computers: the photo fills the whole window below the menu
+    else H = Math.max(H, Math.ceil(innerHeight - (box.getBoundingClientRect().top + scrollY)));
     box.style.height = H + "px";
     if (W >= 760) s = Math.max(s, H / ih);
     s = Math.min(s * ZOOM, Math.max(s, (H - roof) / ((FOCUS.waist - FOCUS.headTop) * ih)));   // a little zoom only if the waist still fits
