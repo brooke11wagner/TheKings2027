@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Party · Joseph &amp; Savannah</title>
+<meta name="description" content="The wedding of Joseph King and Savannah Ware · July 24, 2027">
+<link rel="icon" href="assets/swans.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Forum&family=Petit+Formal+Script&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261223b">
+</head>
+<body>
+<div id="gate" class="gate" hidden>
+  <form id="gate-form">
+    <img src="assets/swans.png" alt="" style="width:150px;margin:0 auto">
+    <div class="names">Joseph <span class="amp">&amp;</span> Savannah</div>
+    <label class="label" for="gate-pw">Enter the password from your invitation</label>
+    <input id="gate-pw" type="text" autocomplete="off">
+    <button class="btn" type="submit">Enter</button>
+    <p id="gate-msg" class="msg err" hidden>That password didn't match. Check your invitation and try again.</p>
+  </form>
+</div>
+
+<div id="draft" class="draft" hidden>Draft preview · <span class="tbd">dotted underlines</span> mark details still to be filled in</div>
+
+<nav class="nav" aria-label="Pages">
+  <div class="nav-in">
+    <a class="mono" href="index.html" aria-label="Joseph and Savannah, home">J<svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.5 15.6 1.5 12 1.5 7.2 1.5 4 4 1.5 7 1.5c2.1 0 3.8 1.1 5 2.9 1.2-1.8 2.9-2.9 5-2.9 3 0 5.5 2.5 5.5 5.7 0 4.8-4 8.4-10.5 13.3z"/></svg>S</a>
+    <div class="links" id="links">
+      <a href="story.html">Our Story</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="travel.html">Plan Your Trip</a>
+      <a href="party.html" aria-current="page">Wedding Party</a>
+      <a href="attire.html">Attire</a>
+      <a href="registry.html">Registry</a>
+      <a href="photos.html">Photos</a>
+      <a class="rsvp-link" href="rsvp.html">RSVP</a>
+    </div>
+  </div>
+</nav>
+
+<section class="tan-intro">
+  <div class="head"><div class="eyebrow">The people beside us</div><h1 class="party-h1" data-hw="Wedding Party">Wedding Party</h1><p class="sub">The people standing beside us, and the colors you'll spot them in.</p><p class="tap-hint"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.5 15.6 1.5 12 1.5 7.2 1.5 4 4 1.5 7 1.5c2.1 0 3.8 1.1 5 2.9 1.2-1.8 2.9-2.9 5-2.9 3 0 5.5 2.5 5.5 5.7 0 4.8-4 8.4-10.5 13.3z"/></svg>Click on a name to meet them</p></div>
+</section>
+<section class="tan-band" aria-label="The wedding party">
+  <div class="wrap"><div class="party" id="party-sides"></div></div>
+</section>
+<div class="lace-band" aria-hidden="true"></div>
+
+
+
+<footer>
+  <img src="assets/swans.png" alt="Two swans forming a heart">
+  <div class="sig">Joseph &amp; Savannah</div>
+  <div class="date" id="f-date">07 · 24 · 2027</div>
+</footer>
+
+<div class="person-pop" id="person-card" hidden role="dialog" aria-modal="true" aria-labelledby="pc-name">
+  <div class="pc lace">
+    <button type="button" class="pc-close" id="pc-close" aria-label="Close">&times;</button>
+    <p class="role" id="pc-role"></p>
+    <h3 id="pc-name"></h3>
+    <p class="pc-about" id="pc-about"></p>
+    <p class="pc-from" id="pc-from"></p>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <figure class="lb-fig">
+    <span class="lb-ph" id="lb-ph"><img id="lb-img" alt=""></span>
+    <figcaption class="lb-count" id="lb-count"></figcaption>
+  </figure>
+  <button type="button" class="lb-arrow prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="lb-arrow next" id="lb-next" aria-label="Next photo">&#8250;</button>
+  <button type="button" id="lb-close">Close</button>
+</div>
+<script src="js/content.js?v=20261223b"></script>
+<script src="js/hw.js?v=20261223b"></script>
+<script src="js/site.js?v=20261223b"></script>
+<script src="js/sparkle.js?v=20261223b"></script>
+</body>
+</html>
